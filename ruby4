@@ -1,0 +1,24 @@
+def bubble_sort(arr)
+  swapped = true
+  (arr.length - 1).times do
+    return arr unless swapped
+    return arr unless swapped # If there is no swapping, that means array already sorted
+    swapped = false
+    arr.each_with_index do |current_number, index|
+      unless arr[index+1].nil?
+        if current_number > arr[index + 1]
+          next_number = arr[index + 1]
+          arr[index + 1] = current_number
+          arr[index] = next_number
+          swapped = true
+        end
+    (0...arr.length - 1).each do |index|
+      if arr[index] > arr[index + 1]
+        arr[index], arr[index + 1] = arr[index + 1], arr[index]
+        swapped = true
+      end
+    end
+  end
+  arr
+end
+p bubble_sort([4,3,78,2,0,2])
